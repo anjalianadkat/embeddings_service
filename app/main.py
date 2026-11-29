@@ -1,7 +1,6 @@
 from fastapi import FastAPI, APIRouter, Request, Depends
 from contextlib import asynccontextmanager
 from sentence_transformers import SentenceTransformer
-import numpy as np
 from src.schemas.request_schema import (
     EmbeddingsRequest,
     SearchRequest,
