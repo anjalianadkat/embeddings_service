@@ -1,5 +1,7 @@
-from sentence_transformers import SentenceTransformer
 from typing import Literal
+
+from sentence_transformers import SentenceTransformer
+
 
 # Preprocessing input for 1 sentence or multiple sentences
 def preprocess_sentence(sentence: str, input_type: Literal["query", "passage"] = "query")->str:

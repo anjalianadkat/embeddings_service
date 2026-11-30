@@ -1,6 +1,13 @@
-from fastapi import FastAPI, APIRouter, Request, Depends
 from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, Depends, FastAPI, Request
 from sentence_transformers import SentenceTransformer
+
+from src.model_helpers import (
+    calculate_similarity,
+    generate_bulk_embeddings,
+    preprocess_sentence,
+)
 from src.schemas.request_schema import (
     EmbeddingsRequest,
     SearchRequest,
@@ -10,11 +17,6 @@ from src.schemas.response_schema import (
     EmbeddingsResponse,
     SearchResponse,
     SimilarityResponse,
-)
-from src.model_helpers import (
-    preprocess_sentence,
-    generate_bulk_embeddings,
-    calculate_similarity,
 )
 
 
@@ -67,7 +69,6 @@ def get_similarity_score(
     return SimilarityResponse(similarity=response)
 
 
-from sentence_transformers import util
 
 
 @router.post("/search", response_model=SearchResponse)

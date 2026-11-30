@@ -1,9 +1,8 @@
 from fastapi import Request
 from fastapi.testclient import TestClient
 from sentence_transformers import SentenceTransformer
-from main import get_embeddings, get_bulk_embeddings, get_similarity_score
+
 from main import app
-import pytest
 
 client = TestClient(app)
 

@@ -1,0 +1,24 @@
+
+# Virtual environments
+**/env
+**/venv
+**/.venv
+
+# Python cache
+**/__pycache__
+**/*.pyc
+
+# Testing and linting
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+
+# VS Code
+**/.vscode
+
+# Git
+.git
+
+# Other
+**/.DS_Store
+**/.env

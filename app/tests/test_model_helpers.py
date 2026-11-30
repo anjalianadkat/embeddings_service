@@ -1,5 +1,10 @@
 from sentence_transformers import SentenceTransformer
-from app.src.model_helpers import preprocess_sentence, generate_bulk_embeddings, calculate_similarity
+
+from app.src.model_helpers import (
+    generate_bulk_embeddings,
+    preprocess_sentence,
+)
+
 model = SentenceTransformer("intfloat/multilingual-e5-small")
 
 
