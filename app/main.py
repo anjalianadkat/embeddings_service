@@ -1,13 +1,6 @@
+from fastapi import FastAPI, APIRouter, Request, Depends
 from contextlib import asynccontextmanager
-
-from fastapi import APIRouter, Depends, FastAPI, Request
 from sentence_transformers import SentenceTransformer
-
-from src.model_helpers import (
-    calculate_similarity,
-    generate_bulk_embeddings,
-    preprocess_sentence,
-)
 from src.schemas.request_schema import (
     EmbeddingsRequest,
     SearchRequest,
@@ -17,6 +10,11 @@ from src.schemas.response_schema import (
     EmbeddingsResponse,
     SearchResponse,
     SimilarityResponse,
+)
+from src.model_helpers import (
+    preprocess_sentence,
+    generate_bulk_embeddings,
+    calculate_similarity,
 )
 
 
@@ -69,8 +67,6 @@ def get_similarity_score(
     return SimilarityResponse(similarity=response)
 
 
-
-
 @router.post("/search", response_model=SearchResponse)
 def search_embeddings(
     payload: SearchRequest, model: SentenceTransformer = Depends(get_model)
@@ -85,7 +81,6 @@ def search_embeddings(
     query_embedding = model.encode(query)
     passage_embeddings = model.encode(passages)
 
-    # https://sbert.net/docs/package_reference/sentence_transformer/model.html?utm_source=chatgpt.com#sentence_transformers.SentenceTransformer.similarity
     similarities = model.similarity(query_embedding, passage_embeddings)
     closest = similarities.argmax().item()
 

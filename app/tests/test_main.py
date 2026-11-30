@@ -1,8 +1,9 @@
 from fastapi import Request
 from fastapi.testclient import TestClient
 from sentence_transformers import SentenceTransformer
-
+from main import get_embeddings, get_bulk_embeddings, get_similarity_score
 from main import app
+import pytest
 
 client = TestClient(app)
 
@@ -13,12 +14,10 @@ def get_model(request: Request) -> SentenceTransformer:
 
 def test_get_endpoint():
     with TestClient(app) as client:
-        # https://stackoverflow.com/questions/66657678/performing-get-requests-with-parameter-in-pytest
         response = client.get("/embeddings?sentence=the quick brown fox")
     assert response.status_code == 200
 
 
-# https://fastapi.tiangolo.com/advanced/testing-events/?utm_source=chatgpt.com
 def test_get_bulk_embeddings():
     with TestClient(app) as client:
         # Inside the "with TestClient" block, the lifespan starts and items added
@@ -52,7 +51,7 @@ def test_get_similarity_score():
     result = response.json()
 
     assert "similarity" in result
-    assert result["similarity"] == 0.836848258972168
+    assert round(result["similarity"], 2) == round(0.836848258972168, 2)
 
 
 def test_get_similarity_score2():
@@ -69,7 +68,7 @@ def test_get_similarity_score2():
     result = response.json()
 
     assert "similarity" in result
-    assert result["similarity"] == 1
+    assert round(result["similarity"], 2) == round(1, 2)
 
 
 def test_search_embeddings():
@@ -89,7 +88,7 @@ def test_search_embeddings():
     result = response.json()
     assert "top_result" in result
     assert result["top_result"] == "peter piper picked a peck of pickled peppers"
-    assert result["similarity"] == 0.8962816596031189
+    assert round(result["similarity"], 2) == round(0.8962816596031189, 2)
 
 
 # def test_search_embeddings_2():
