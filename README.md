@@ -51,11 +51,11 @@ Wait for the application to finish loading the model.
 
 Once started, the application will be available at:
 
-http://localhost:8000
+http://127.0.0.1:8000
 
 The endpoints can be tested using the interactive Swagger UI:
 
-http://localhost:8000/docs
+http://127.0.0.1:8000/docs
 
 Select an endpoint, click Try it out, enter the required parameters or JSON payload, and click Execute.
 
@@ -80,7 +80,7 @@ Docker Desktop must be installed and running.
 
 ### Build the Docker Image
 
-From the project root (where the Dockerfile is located), run:
+Navigate to the root folder where the Dockerfile is located, run:
 
 docker build -t embeddings_service:latest .
 
@@ -92,15 +92,19 @@ docker run --rm -p 8080:8080 embeddings_service:latest
 
 This starts the FastAPI application inside the container and maps container port 8080 to port 8080 on the user's machine.
 
-The following logs show when the application is ready to use:
+The following INFO logs show when the application is ready to use:
 
 Waiting for application startup.
 Application startup complete.
+Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
 
-The application can then be accessed at: http://localhost:8080
+The application be accessed at: http://localhost:8080
 
 To test the endpoints using Swagger UI, open: http://localhost:8080/docs
 Stop the container using Ctrl+C.
+
+### Running pytest on application 
+docker run --rm embeddings_service:latest python -m pytest -v
 
 ### Testing Endpoints Using curl
 
@@ -159,20 +163,21 @@ curl -i -X POST "http://localhost:8080/embeddings/bulk" \
   -H "Content-Type: application/json" \
   -d '{"sentences": []}'
 
-If the request schema requires at least one sentence, FastAPI returns HTTP 422 with validation details.
+The request schema (Pydantic validation) mandates sentences to have atleast one item. FastAPI returns HTTP 422 with validation details like below:
+"detail":[{"type":"too_short","loc":["body","sentences"],"msg":"List should have at least 1 item after validation, not 0","input":[],"ctx":{"field_type":"List","min_length":1,"actual_length":0}}]}
 
 ## Documents Referenced
 
 - Folder Structure: https://fastapi.tiangolo.com/tutorial/bigger-applications/#an-example-file-structure
 - Model Usage: https://colab.research.google.com/notebook#scrollTo=a7WH_Mjv_UHJ&fileId=https%3A//huggingface.co/intfloat/multilingual-e5-small.ipynb
-- Schema: https://fastapi.tiangolo.com/tutorial/response-model/
+- Schema (Pydantic): https://fastapi.tiangolo.com/tutorial/response-model/; https://pydantic.dev/docs/validation/2.6/concepts/fields/
 - Load model before request: https://fastapi.tiangolo.com/advanced/events/?h=lifespan#lifespan; https://starlette.dev/applications/
-- Deploy using Docker: https://fastapi.tiangolo.com/deployment/docker/ 
+- Deploy using Docker: https://fastapi.tiangolo.com/deployment/docker/; https://fastapi.tiangolo.com/deployment/docker/#containers-with-multiple-processes-and-special-cases; https://code.visualstudio.com/docs/containers/quickstart-python
 - Similarity Calculation: https://sbert.net/docs/package_reference/sentence_transformer/model.html?com#sentence_transformers.SentenceTransformer.similarity
-- Testing: https://stackoverflow.com/questions/66657678/performing-get-requests-with-parameter-in-pytest
+- Testing: https://stackoverflow.com/questions/66657678/performing-get-requests-with-parameter-in-pytest; https://fastapi.tiangolo.com/tutorial/testing/#testing-file; https://fastapi.tiangolo.com/advanced/testing-events/; 
 
 
 ### AI Assistance
 
-ChatGPT to discuss concepts of FastAPI state, troubleshoot errors, reduce application size by updating .dockerignore, and improve documentation.
+ChatGPT to discuss concepts of FastAPI state, troubleshoot errors, reduce deployment package size by updating .dockerignore, and improve documentation.
 
